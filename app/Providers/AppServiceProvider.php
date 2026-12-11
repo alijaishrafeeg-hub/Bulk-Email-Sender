@@ -60,12 +60,21 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        // Force HTTPS URLs only when the app is actually served over HTTPS.
-        // Local HTTP (APP_URL=http://localhost) is untouched, so this
-        // never breaks local dev. Skipped during unit tests to keep
-        // assertions on plain HTTP URLs stable.
+        // Force HTTPS URLs whenever the app is served over HTTPS, on whatever
+        // host it is reached through. A TLS-terminating proxy that does not
+        // forward X-Forwarded-Proto (e.g. the Base44 preview proxy) delivers
+        // the request as plain HTTP while the browser is on https://, so
+        // absolute URLs (redirects, links) must be forced to https anyway.
+        // Requests addressed to localhost keep plain HTTP so local dev and
+        // container health checks still work. Skipped during unit tests to
+        // keep assertions on plain HTTP URLs stable.
+        $requestHost = $this->app->runningInConsole() ? null : $this->app['request']->getHost();
+        $isLocalHost = $requestHost === null
+            || in_array($requestHost, ['localhost', '127.0.0.1', '::1'], true);
+
         if (! $this->app->runningUnitTests()
-            && (str_starts_with((string) config('app.url'), 'https://')
+            && (! $isLocalHost
+                || str_starts_with((string) config('app.url'), 'https://')
                 || $this->app->environment('production'))) {
             URL::forceScheme('https');
         }

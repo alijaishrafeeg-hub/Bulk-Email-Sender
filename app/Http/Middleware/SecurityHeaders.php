@@ -13,7 +13,13 @@ class SecurityHeaders
         /** @var Response $response */
         $response = $next($request);
 
-        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        // X-Frame-Options blocks embedding in a cross-origin iframe, which the
+        // Base44 preview panel needs (its origin is never the app's host).
+        // Dropped only when the platform marks this sandbox as a preview
+        // (BASE44_PREVIEW_MODE=1); everywhere else SAMEORIGIN stays on.
+        if (env('BASE44_PREVIEW_MODE') !== '1') {
+            $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        }
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');

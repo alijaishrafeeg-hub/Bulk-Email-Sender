@@ -199,6 +199,8 @@ return [
     |
     */
 
-    'same_site' => 'lax',
+    // Env-overridable so a preview served inside a cross-origin iframe can use
+    // "none" (which requires SESSION_SECURE_COOKIE=true). Defaults to "lax".
+    'same_site' => env('SESSION_SAME_SITE', 'lax'),
 
 ];
