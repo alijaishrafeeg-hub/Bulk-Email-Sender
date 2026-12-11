@@ -27,4 +27,26 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    /**
+     * Redirect unauthenticated users to the login screen.
+     *
+     * Rendered here rather than by a middleware, so the Location header can be
+     * made path-only in the Base44 preview: the preview proxy rewrites the Host
+     * header, and an absolute URL would send the browser to a different origin
+     * than the panel it is embedded in. Preview only; unchanged elsewhere.
+     */
+    protected function unauthenticated($request, \Illuminate\Auth\AuthenticationException $exception)
+    {
+        $response = parent::unauthenticated($request, $exception);
+
+        if (env('BASE44_PREVIEW_MODE') === '1' && $response->headers->has('Location')) {
+            $location = (string) $response->headers->get('Location');
+            $path = parse_url($location, PHP_URL_PATH) ?: '/login';
+            $query = parse_url($location, PHP_URL_QUERY);
+            $response->headers->set('Location', $path.($query !== null ? '?'.$query : ''));
+        }
+
+        return $response;
+    }
 }

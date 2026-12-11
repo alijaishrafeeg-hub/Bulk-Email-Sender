@@ -12,6 +12,17 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
-        return $request->expectsJson() ? null : route('login');
+        if ($request->expectsJson()) {
+            return null;
+        }
+
+        // The preview proxy rewrites the Host header, so an absolute URL here
+        // would send the browser to a different origin than the preview panel
+        // (breaking the embed). A path-only URL keeps the current host.
+        if (env('BASE44_PREVIEW_MODE') === '1') {
+            return '/login';
+        }
+
+        return route('login');
     }
 }
