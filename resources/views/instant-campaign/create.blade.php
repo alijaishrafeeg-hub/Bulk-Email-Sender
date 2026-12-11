@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Instant Campaign - BulkMailer')
+@section('title', 'Instant Campaign - BoduMail')
 
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="{{ route('home') }}">Dashboard</a></li>

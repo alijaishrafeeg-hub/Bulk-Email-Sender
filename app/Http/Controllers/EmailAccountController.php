@@ -171,9 +171,9 @@ class EmailAccountController extends Controller
             app('mail.manager')->purge('smtp');
 
             // Send test email
-            Mail::raw('This is a test email from your Bulk Email Sender application.', function ($message) use ($emailAccount) {
+            Mail::raw('This is a test email from your BoduMail application.', function ($message) use ($emailAccount) {
                 $message->to($emailAccount->email)
-                    ->subject('Test Email - Bulk Email Sender');
+                    ->subject('Test Email - BoduMail');
             });
 
             return redirect()->route('email-accounts.index')

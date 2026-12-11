@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard - BulkMailer')
+@section('title', 'Dashboard - BoduMail')
 
 @section('breadcrumb')
     <li class="breadcrumb-item active">Dashboard</li>

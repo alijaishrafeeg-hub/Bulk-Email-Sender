@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Bulk Email Sender</title>
+    <title>BoduMail</title>
 </head>
 <body>
     <p>{!! $mailData['body'] !!}</p>

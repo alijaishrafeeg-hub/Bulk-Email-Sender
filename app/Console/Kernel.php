@@ -11,7 +11,7 @@ class Kernel extends ConsoleKernel
      * Define the application's command schedule.
      *
      * SiteGround has no daemon/supervisor, so the queue drains via cron:
-     *   * * * * * cd /path/to/Bulk-Email-Sender && php artisan schedule:run >> /dev/null 2>&1
+     *   * * * * * cd /path/to/BoduMail && php artisan schedule:run >> /dev/null 2>&1
      * The queue:work invocation below runs --stop-when-empty each minute,
      * so at most one worker exists at a time and the smtp-account rate
      * limiter governs throughput (default 6/min ≈ 360/hr, see SMTP_RATE_PER_MINUTE).

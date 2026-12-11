@@ -29,7 +29,7 @@ class QueueStatus extends Command
         $queueConnection = config('queue.default');
 
         $this->info('═══════════════════════════════════════════════');
-        $this->info('   QUEUE STATUS - Bulk Email Sender');
+        $this->info('   QUEUE STATUS - BoduMail');
         $this->info('═══════════════════════════════════════════════');
         $this->newLine();
 

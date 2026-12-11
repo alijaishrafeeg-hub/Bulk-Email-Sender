@@ -54,7 +54,7 @@ class EmailTemplateSeeder extends Seeder
     <p style="font-size:14px;color:#64748b;line-height:1.6;margin:0;">If you have any questions, just reply to this email.</p>
   </td></tr>
   <tr><td style="background:#f8fafc;padding:24px 40px;text-align:center;border-top:1px solid #e2e8f0;">
-    <p style="font-size:12px;color:#94a3b8;margin:0;">&copy; 2026 BulkMailer. All rights reserved.</p>
+    <p style="font-size:12px;color:#94a3b8;margin:0;">&copy; 2026 BoduMail. All rights reserved.</p>
   </td></tr>
 </table>
 </td></tr>
@@ -175,7 +175,7 @@ class EmailTemplateSeeder extends Seeder
     </table>
   </td></tr>
   <tr><td style="background:#f8fafc;padding:24px 40px;text-align:center;border-top:1px solid #e2e8f0;">
-    <p style="font-size:12px;color:#94a3b8;margin:0;">&copy; 2026 BulkMailer. All rights reserved.</p>
+    <p style="font-size:12px;color:#94a3b8;margin:0;">&copy; 2026 BoduMail. All rights reserved.</p>
   </td></tr>
 </table>
 </td></tr>

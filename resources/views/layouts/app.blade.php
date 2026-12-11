@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Bulk Email Sender - Professional Email Marketing Solution">
+    <meta name="description" content="BoduMail - Professional Email Marketing Solution">
     <meta name="author" content="Arafat Hossain">
     <title>@yield('title')</title>
 
@@ -465,7 +465,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
                 </div>
-                <h4>BulkMailer</h4>
+                <h4>BoduMail</h4>
                 <small>Email Marketing</small>
             </div>
 

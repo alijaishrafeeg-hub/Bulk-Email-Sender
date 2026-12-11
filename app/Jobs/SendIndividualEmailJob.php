@@ -108,7 +108,7 @@ class SendIndividualEmailJob implements ShouldQueue
                 'mail.mailers.smtp.encryption' => $this->emailAccount->smtp_encryption === 'none' ? null : $this->emailAccount->smtp_encryption,
                 'mail.mailers.smtp.timeout' => (int) config('email_sender.mail_timeout', 30),
                 'mail.from.address' => $this->emailAccount->email,
-                'mail.from.name' => $this->emailAccount->from_name ?? 'BulkMailer',
+                'mail.from.name' => $this->emailAccount->from_name ?? 'BoduMail',
             ]);
 
             // Purge the mail manager to use new config
