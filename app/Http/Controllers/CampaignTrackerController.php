@@ -28,6 +28,10 @@ class CampaignTrackerController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->get('date') === 'today') {
+            $query->whereDate('created_at', today());
+        }
+
         if ($request->filled('q')) {
             $q = trim($request->q);
             $query->where(function ($w) use ($q) {

@@ -54,6 +54,12 @@ class PreviewRelativeUrls
         if (str_contains($contentType, 'text/html') && method_exists($response, 'getContent')) {
             $html = $response->getContent();
             if (is_string($html) && $html !== '') {
+                foreach ($absolute as $base) {
+                    // Keep the site root as "/" — replacing it with '' would
+                    // leave href="" (current page) for every link to home.
+                    $html = str_replace(['"'.$base.'"', "'".$base."'"], ['"/"', "'/'"], $html);
+                    $html = str_replace($base.'/', '/', $html);
+                }
                 $response->setContent(str_replace($absolute, '', $html));
             }
         }

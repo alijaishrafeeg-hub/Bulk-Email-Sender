@@ -3,7 +3,7 @@
 @section('title', 'Dashboard - BoduMail')
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">Dashboard</li>
+    <li class="breadcrumb-item active"><a href="{{ route('home') }}">Dashboard</a></li>
 @endsection
 
 @section('content')
@@ -21,76 +21,83 @@
 <!-- Stat cards -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3 d-flex">
-        <div class="card flex-fill d-flex flex-column">
+        <a href="{{ route('campaigns.index') }}" class="card flex-fill d-flex flex-column dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Total Campaigns</div>
                 <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ $total_time }}</div>
                 <div style="font-size:11px;color:transparent;margin-top:4px;user-select:none;">—</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-6 col-md-3 d-flex">
-        <div class="card flex-fill d-flex flex-column">
+        <a href="{{ route('campaigns.index') }}" class="card flex-fill d-flex flex-column dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Campaign Emails</div>
                 <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ number_format($campaign_sent ?? 0) }}</div>
                 <div style="font-size:11px;color:#94a3b8;margin-top:4px;">via Instant Campaign</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-6 col-md-3 d-flex">
-        <div class="card flex-fill d-flex flex-column" style="border-color:#e2e8f0;">
+        <a href="{{ route('individual-emails.create') }}" class="card flex-fill d-flex flex-column dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Individual Emails</div>
                 <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ number_format($individual_sent ?? 0) }}</div>
                 <div style="font-size:11px;color:#94a3b8;margin-top:4px;">via Individual send</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-6 col-md-3 d-flex">
-        <div class="card flex-fill d-flex flex-column">
+        <a href="{{ route('campaigns.index') }}" class="card flex-fill d-flex flex-column dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Total Sent</div>
                 <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ number_format($total_sent) }}</div>
                 <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Campaigns + Individual</div>
             </div>
-        </div>
+        </a>
     </div>
 </div>
 
-<!-- Contacts stats -->
 <div class="row g-3 mb-4">
     <div class="col-lg-3 col-md-6">
-        <div class="card">
+        <a href="{{ route('contacts.index') }}" class="card dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Total Contacts</div>
                 <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($total_contacts ?? 0) }}</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-lg-3 col-md-6">
-        <div class="card">
+        <a href="{{ route('contacts.index', ['status' => 'active']) }}" class="card dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Active Contacts</div>
                 <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($active_contacts ?? 0) }}</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-lg-3 col-md-6">
-        <div class="card">
+        <a href="{{ route('tags.index') }}" class="card dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Contact Tags</div>
                 <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($total_tags ?? 0) }}</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-lg-3 col-md-6">
-        <div class="card">
+        <a href="{{ route('campaigns.index', ['date' => 'today']) }}" class="card dash-card">
+            <span class="dash-card-arrow">&rarr;</span>
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Emails Today</div>
                 <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($emails_sent_today ?? 0) }}</div>
             </div>
-        </div>
+        </a>
     </div>
 </div>
 
@@ -153,51 +160,45 @@ $(document).ready(function(){
             <div class="card-body">
                 <div class="row g-2">
                     <div class="col-6 col-md-4">
-                        <a href="{{ route('instant.campaign.create') }}" class="text-decoration-none">
-                            <div class="qa-tile">
+                        <a href="{{ route('instant.campaign.create') }}" class="qa-tile dash-card text-decoration-none">
+                            <span class="dash-card-arrow">&rarr;</span>
                                 <div style="font-size:13px;font-weight:600;color:#0f172a;">Start Campaign</div>
                                 <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Send bulk emails</div>
-                            </div>
                         </a>
                     </div>
                     <div class="col-6 col-md-4">
-                        <a href="{{ route('individual-emails.create') }}" class="text-decoration-none">
-                            <div class="qa-tile">
+                        <a href="{{ route('individual-emails.create') }}" class="qa-tile dash-card text-decoration-none">
+                            <span class="dash-card-arrow">&rarr;</span>
                                 <div style="font-size:13px;font-weight:600;color:#0f172a;">Individual Email</div>
                                 <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Personalized messages</div>
-                            </div>
                         </a>
                     </div>
                     <div class="col-6 col-md-4">
-                        <a href="{{ route('email-templates.index') }}" class="text-decoration-none">
-                            <div class="qa-tile">
+                        <a href="{{ route('email-templates.index') }}" class="qa-tile dash-card text-decoration-none">
+                            <span class="dash-card-arrow">&rarr;</span>
                                 <div style="font-size:13px;font-weight:600;color:#0f172a;">Templates</div>
                                 <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Manage templates</div>
-                            </div>
                         </a>
                     </div>
                     <div class="col-6 col-md-4">
-                        <a href="{{ route('email-accounts.index') }}" class="text-decoration-none">
-                            <div class="qa-tile">
+                        <a href="{{ route('email-accounts.index') }}" class="qa-tile dash-card text-decoration-none">
+                            <span class="dash-card-arrow">&rarr;</span>
                                 <div style="font-size:13px;font-weight:600;color:#0f172a;">Email Accounts</div>
                                 <div style="font-size:12px;color:#94a3b8;margin-top:2px;">SMTP settings</div>
-                            </div>
                         </a>
                     </div>
                     <div class="col-6 col-md-4">
-                        <a href="{{ route('contacts.index') }}" class="text-decoration-none">
-                            <div class="qa-tile">
+                        <a href="{{ route('contacts.index') }}" class="qa-tile dash-card text-decoration-none">
+                            <span class="dash-card-arrow">&rarr;</span>
                                 <div style="font-size:13px;font-weight:600;color:#0f172a;">Contacts</div>
                                 <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Manage contacts</div>
-                            </div>
                         </a>
                     </div>
                     <div class="col-6 col-md-4">
-                        <a href="{{ route('tags.index') }}" class="text-decoration-none">
-                            <div class="qa-tile">
+                        <a href="{{ route('tags.index') }}" class="qa-tile dash-card text-decoration-none">
+                            <span class="dash-card-arrow">&rarr;</span>
                                 <div style="font-size:13px;font-weight:600;color:#0f172a;">Tags</div>
                                 <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Organize contacts</div>
-                            </div>
                         </a>
                     </div>
                 </div>
@@ -207,8 +208,9 @@ $(document).ready(function(){
 
     <div class="col-12 col-lg-4">
         <div class="card">
-            <div class="card-header">
+            <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;">
                 <h5 class="card-title">Recent Campaigns</h5>
+                <a href="{{ route('campaigns.index') }}" class="btn btn-outline-primary btn-sm">View all</a>
             </div>
             <div class="card-body p-0">
                 @if($operations->count() > 0)
@@ -223,7 +225,7 @@ $(document).ready(function(){
                         </thead>
                         <tbody>
                             @foreach ($operations->take(8) as $index => $operation)
-                            <tr>
+                            <tr style="cursor:pointer;" onclick="window.location='{{ route('campaigns.show', $operation) }}'">
                                 <td><span class="badge bg-dark">{{ $index + 1 }}</span></td>
                                 <td><strong>{{ number_format($operation->total_email_address) }}</strong></td>
                                 <td><span class="text-muted">{{ $operation->created_at->format('M d, Y') }}</span></td>
@@ -235,6 +237,7 @@ $(document).ready(function(){
                 @else
                 <div class="text-center py-4">
                     <p class="text-muted mb-0" style="font-size:13px;">No campaigns yet.</p>
+                    <a href="{{ route('instant.campaign.create') }}" class="btn btn-primary btn-sm mt-3">Create your first campaign</a>
                 </div>
                 @endif
             </div>
@@ -264,7 +267,7 @@ $(document).ready(function(){
                 </thead>
                 <tbody>
                     @foreach($recent_contacts->take(5) as $contact)
-                    <tr>
+                    <tr style="cursor:pointer;" onclick="window.location='{{ route('contacts.show', $contact) }}'">
                         <td><strong>{{ $contact->name ?: 'N/A' }}</strong></td>
                         <td><span class="text-muted">{{ $contact->email }}</span></td>
                         <td><span class="text-muted">{{ $contact->company ?: '—' }}</span></td>
@@ -293,22 +296,47 @@ $(document).ready(function(){
 
 @push('styles')
 <style>
+.dash-card {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.dash-card:hover {
+    color: inherit;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    border-color: #22c55e;
+}
+.dash-card .dash-card-arrow {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 14px;
+    line-height: 1;
+    color: #22c55e;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 150ms ease, transform 150ms ease;
+    pointer-events: none;
+}
+.dash-card:hover .dash-card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
 .qa-tile {
+    display: block;
     padding: 16px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-.qa-tile:hover {
-    border-color: #0f172a;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    transform: translateY(-2px);
+    background: #fff;
 }
 @media (max-width: 575.98px) {
     .qa-tile {
         padding: 12px;
     }
-    .qa-tile div:first-child {
+    .qa-tile > div:first-of-type {
         font-size: 12px !important;
     }
 }

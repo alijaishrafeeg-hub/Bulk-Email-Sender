@@ -62,6 +62,8 @@
         }
 
         .sidebar-brand {
+            display: block;
+            text-decoration: none;
             padding: 28px 24px 20px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
         }
@@ -238,6 +240,18 @@
             display: flex;
             align-items: center;
             gap: 10px;
+        }
+
+        .user-menu {
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .user-menu.dropdown-toggle::after {
+            color: #94a3b8;
+            margin-left: 4px;
         }
 
         .user-avatar {
@@ -459,7 +473,7 @@
     <div class="d-flex">
         <!-- Sidebar -->
         <nav class="sidebar" id="sidebar">
-            <div class="sidebar-brand">
+            <a href="{{ route('home') }}" class="sidebar-brand">
                 <div class="brand-icon">
                     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -467,7 +481,7 @@
                 </div>
                 <h4>BoduMail</h4>
                 <small>Email Marketing</small>
-            </div>
+            </a>
 
             <div class="sidebar-nav">
                 <div class="nav-section">
@@ -590,12 +604,25 @@
                 </div>
 
                 <div class="topbar-right">
-                    <div class="user-info">
-                        <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
-                        <div class="user-meta d-none d-lg-block">
-                            <div class="name">{{ auth()->user()->name }}</div>
-                            <div class="role">Administrator</div>
-                        </div>
+                    <div class="dropdown">
+                        <button class="user-info user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                            <div class="user-meta d-none d-lg-block">
+                                <div class="name">{{ auth()->user()->name }}</div>
+                                <div class="role">Administrator</div>
+                            </div>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="{{ route('settings.password') }}"><i class="bi bi-shield-lock me-2"></i>Security</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>Log out</button>
+                                </form>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
