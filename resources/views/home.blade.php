@@ -9,7 +9,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">Welcome back, {{ auth()->user()->name }}</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">Welcome back, {{ auth()->user()->name }}</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">{{ date('l, F j, Y') }}</p>
     </div>
     <div class="card" style="padding:12px 18px;display:flex;align-items:center;gap:10px;flex-direction:row;white-space:nowrap;">
@@ -24,7 +24,7 @@
         <div class="card flex-fill d-flex flex-column">
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Total Campaigns</div>
-                <div style="font-size:28px;font-weight:600;color:#0f172a;">{{ $total_time }}</div>
+                <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ $total_time }}</div>
                 <div style="font-size:11px;color:transparent;margin-top:4px;user-select:none;">—</div>
             </div>
         </div>
@@ -33,7 +33,7 @@
         <div class="card flex-fill d-flex flex-column">
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Campaign Emails</div>
-                <div style="font-size:28px;font-weight:600;color:#0f172a;">{{ number_format($campaign_sent ?? 0) }}</div>
+                <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ number_format($campaign_sent ?? 0) }}</div>
                 <div style="font-size:11px;color:#94a3b8;margin-top:4px;">via Instant Campaign</div>
             </div>
         </div>
@@ -42,7 +42,7 @@
         <div class="card flex-fill d-flex flex-column" style="border-color:#e2e8f0;">
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Individual Emails</div>
-                <div style="font-size:28px;font-weight:600;color:#0f172a;">{{ number_format($individual_sent ?? 0) }}</div>
+                <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ number_format($individual_sent ?? 0) }}</div>
                 <div style="font-size:11px;color:#94a3b8;margin-top:4px;">via Individual send</div>
             </div>
         </div>
@@ -51,7 +51,7 @@
         <div class="card flex-fill d-flex flex-column">
             <div class="card-body d-flex flex-column" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;margin-bottom:8px;">Total Sent</div>
-                <div style="font-size:28px;font-weight:600;color:#0f172a;">{{ number_format($total_sent) }}</div>
+                <div style="font-size:28px;font-weight:700;color:#0f172a;">{{ number_format($total_sent) }}</div>
                 <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Campaigns + Individual</div>
             </div>
         </div>
@@ -64,7 +64,7 @@
         <div class="card">
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Total Contacts</div>
-                <div style="font-size:22px;font-weight:600;color:#0f172a;margin-top:4px;">{{ number_format($total_contacts ?? 0) }}</div>
+                <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($total_contacts ?? 0) }}</div>
             </div>
         </div>
     </div>
@@ -72,7 +72,7 @@
         <div class="card">
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Active Contacts</div>
-                <div style="font-size:22px;font-weight:600;color:#0f172a;margin-top:4px;">{{ number_format($active_contacts ?? 0) }}</div>
+                <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($active_contacts ?? 0) }}</div>
             </div>
         </div>
     </div>
@@ -80,7 +80,7 @@
         <div class="card">
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Contact Tags</div>
-                <div style="font-size:22px;font-weight:600;color:#0f172a;margin-top:4px;">{{ number_format($total_tags ?? 0) }}</div>
+                <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($total_tags ?? 0) }}</div>
             </div>
         </div>
     </div>
@@ -88,7 +88,7 @@
         <div class="card">
             <div class="card-body" style="padding:18px 20px;">
                 <div style="font-size:12px;color:#64748b;font-weight:500;">Emails Today</div>
-                <div style="font-size:22px;font-weight:600;color:#0f172a;margin-top:4px;">{{ number_format($emails_sent_today ?? 0) }}</div>
+                <div style="font-size:22px;font-weight:700;color:#0f172a;margin-top:4px;">{{ number_format($emails_sent_today ?? 0) }}</div>
             </div>
         </div>
     </div>

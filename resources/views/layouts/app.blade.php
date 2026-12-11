@@ -11,8 +11,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- DataTables Bootstrap 5 -->
     <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <!-- SweetAlert2 -->
@@ -34,8 +36,10 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        h1, h2, h3, h4, h5, h6 { font-weight: 700; }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
             background: var(--light);
             color: var(--dark);
             font-size: 14px;
@@ -82,7 +86,7 @@
         .sidebar-brand h4 {
             color: #fff;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
             margin: 0 0 2px;
             letter-spacing: -0.2px;
         }
@@ -109,7 +113,7 @@
         .nav-section-title {
             color: #475569;
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             padding: 8px 24px 6px;
@@ -219,7 +223,7 @@
 
         .topbar-left .page-title {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--dark);
             letter-spacing: -0.2px;
         }
@@ -314,7 +318,7 @@
 
         .card-title {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--dark);
             margin: 0;
         }

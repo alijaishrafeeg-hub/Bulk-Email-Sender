@@ -10,7 +10,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">Create Instant Campaign</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">Create Instant Campaign</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">Upload an Excel file and send bulk emails instantly.</p>
     </div>
     <a href="{{ route('email-templates.index') }}" class="btn btn-outline-primary btn-sm">Manage Templates</a>

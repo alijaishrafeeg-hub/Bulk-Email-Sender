@@ -11,7 +11,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">{{ $contact->full_name }}</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">{{ $contact->full_name }}</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">{{ $contact->email }}</p>
     </div>
     <div class="d-flex gap-2">
@@ -99,11 +99,11 @@
             <div class="card-body">
                 <div class="row g-2 text-center">
                     <div class="col-6">
-                        <div style="font-size:22px;font-weight:600;color:#0f172a;">{{ $contact->tags->count() }}</div>
+                        <div style="font-size:22px;font-weight:700;color:#0f172a;">{{ $contact->tags->count() }}</div>
                         <div style="font-size:11px;color:#94a3b8;">Tags</div>
                     </div>
                     <div class="col-6">
-                        <div style="font-size:22px;font-weight:600;color:#0f172a;">{{ $contact->created_at->diffInDays() }}</div>
+                        <div style="font-size:22px;font-weight:700;color:#0f172a;">{{ $contact->created_at->diffInDays() }}</div>
                         <div style="font-size:11px;color:#94a3b8;">Days Old</div>
                     </div>
                 </div>

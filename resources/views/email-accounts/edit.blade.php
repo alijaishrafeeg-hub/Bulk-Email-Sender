@@ -11,7 +11,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">Edit: {{ $emailAccount->name }}</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">Edit: {{ $emailAccount->name }}</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">{{ number_format($emailAccount->emails_sent) }} sent &middot; {{ $emailAccount->is_active ? 'Active' : 'Inactive' }}</p>
     </div>
     <a href="{{ route('email-accounts.index') }}" class="btn btn-outline-primary btn-sm">Back</a>
@@ -142,19 +142,19 @@
             <div class="card-body">
                 <div class="row g-3 text-center">
                     <div class="col-6">
-                        <div style="font-size:22px;font-weight:600;color:#0f172a;">{{ number_format($emailAccount->emails_sent) }}</div>
+                        <div style="font-size:22px;font-weight:700;color:#0f172a;">{{ number_format($emailAccount->emails_sent) }}</div>
                         <div style="font-size:11px;color:#94a3b8;">Emails Sent</div>
                     </div>
                     <div class="col-6">
-                        <div style="font-size:22px;font-weight:600;color:#0f172a;">{{ $emailAccount->is_active ? 'Active' : 'Inactive' }}</div>
+                        <div style="font-size:22px;font-weight:700;color:#0f172a;">{{ $emailAccount->is_active ? 'Active' : 'Inactive' }}</div>
                         <div style="font-size:11px;color:#94a3b8;">Status</div>
                     </div>
                     <div class="col-6">
-                        <div style="font-size:22px;font-weight:600;color:#0f172a;">{{ $emailAccount->created_at->format('M Y') }}</div>
+                        <div style="font-size:22px;font-weight:700;color:#0f172a;">{{ $emailAccount->created_at->format('M Y') }}</div>
                         <div style="font-size:11px;color:#94a3b8;">Created</div>
                     </div>
                     <div class="col-6">
-                        <div style="font-size:22px;font-weight:600;color:#0f172a;">{{ $emailAccount->last_used_at ? $emailAccount->last_used_at->diffForHumans() : 'Never' }}</div>
+                        <div style="font-size:22px;font-weight:700;color:#0f172a;">{{ $emailAccount->last_used_at ? $emailAccount->last_used_at->diffForHumans() : 'Never' }}</div>
                         <div style="font-size:11px;color:#94a3b8;">Last Used</div>
                     </div>
                 </div>

@@ -10,7 +10,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">Contact Tags</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">Contact Tags</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">{{ $tags->count() }} tags</p>
     </div>
     <a href="{{ route('tags.create') }}" class="btn btn-primary btn-sm">Create Tag</a>

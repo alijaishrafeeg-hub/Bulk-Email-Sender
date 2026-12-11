@@ -10,7 +10,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">Keyword Config</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">Keyword Config</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">{{ $stats['total'] }} keywords &middot; {{ $stats['active'] }} active &middot; Use like <code>[name]</code>, <code>[company_name]</code> in templates</p>
     </div>
     <a href="{{ route('keywords.create') }}" class="btn btn-primary btn-sm">Create Keyword</a>

@@ -11,7 +11,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
     <div>
-        <h1 style="font-size:20px;font-weight:600;margin:0;letter-spacing:-0.3px;">Create Keyword</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0;letter-spacing:-0.3px;">Create Keyword</h1>
         <p style="font-size:13px;color:#64748b;margin:2px 0 0;">Define a dynamic placeholder for templates, e.g. <code>[city]</code>.</p>
     </div>
     <a href="{{ route('keywords.index') }}" class="btn btn-outline-primary btn-sm">Back to Keywords</a>
